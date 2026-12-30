@@ -1,40 +1,289 @@
-h1 {
-  margin: 0;
-  padding: 1.5rem;
+/* Leave room for the fixed header on both desktop and mobile. */
+header {
+  background: #faf7f0;
   border-bottom: 1px solid #d8c7ad;
-  font-size: 3rem;
-  text-align: center;
-}
-
-.registration {
-  max-width: 25rem;
-  margin: 4rem auto;
-  padding: 0 1.5rem;
-}
-
-.registration h2 {
-  margin: 0 0 2rem;
-  font-size: 1.75rem;
-}
-
-.registration form {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.registration input {
+  position: fixed;
+  top: 0;
   width: 100%;
-  padding: 0.75rem;
-  margin-bottom: 1rem;
-  border: 1px solid #a9957f;
-  background: #fffefa;
-  color: #352820;
-  font-family: Arial, sans-serif;
-  font-size: 1rem;
+  z-index: 1;
+}
+.bar,
+.intro,
+.list-heading,
+nav,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.bar {
+  max-width: 74rem;
+  margin: auto;
+  padding: 0 2rem;
+  height: 5.5rem;
+}
+nav {
+  gap: 1.6rem;
+}
+nav button,
+.text-button {
+  padding: 0.7rem 0;
+  border: none;
+  background: transparent;
+  color: #513c2f;
+  font-size: 0.95rem;
+}
+nav button:hover,
+.text-button:hover,
+.active {
+  background: transparent;
+  color: #87482a;
+  text-decoration: underline;
+  text-underline-offset: 0.45rem;
+}
+main {
+  max-width: 66rem;
+  margin: auto;
+  padding: 8rem 2rem 4rem;
+}
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #825439;
+  text-transform: uppercase;
+  margin: 0 0 0.7rem;
+}
+.note {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #6b594f;
+  margin: 1.25rem 0 0;
 }
 
+/* Registration and login share the same layout. */
+.registration {
+  display: grid;
+  grid-template-columns: 45% 45%;
+  justify-content: space-between;
+  align-items: center;
+}
+.print {
+  background: url("./assets/morning.svg") center / contain no-repeat;
+  height: 36rem;
+}
+.account {
+  padding: 1rem 0;
+}
+form {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 0.4rem;
+}
+label {
+  font-size: 0.92rem;
+  font-weight: bold;
+}
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem;
+  margin-bottom: 0.6rem;
+  border: 1px solid #b39d87;
+  border-radius: 3px;
+  background: #fffefa;
+}
+textarea {
+  resize: vertical;
+}
+form button {
+  margin-top: 0.35rem;
+}
+[role="alert"],
+[role="status"] {
+  border-left: 3px solid;
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.8rem;
+}
+[role="alert"] {
+  color: #902f24;
+  background: #f9e6de;
+}
+[role="status"] {
+  color: #375033;
+  background: #e5ebde;
+}
+
+/* The date column gives each agenda entry the same starting point. */
+.intro {
+  padding: 1.5rem 0 3rem;
+}
+.intro h2 {
+  font-size: 3rem;
+  margin: 0;
+}
+.intro .note {
+  margin-top: 0.8rem;
+}
+.intro button,
+.list-heading button {
+  flex-shrink: 0;
+}
+.list-heading {
+  border-bottom: 1px solid #b99d7c;
+  padding-bottom: 0.8rem;
+}
+.empty {
+  margin: 0;
+  padding: 2.5rem 0;
+  color: #6b594f;
+}
+article {
+  display: grid;
+  grid-template-columns: 7rem 1fr auto;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #d8c7ad;
+}
+.date {
+  font-size: 0.85rem;
+  text-align: center;
+  color: #774929;
+  border-right: 1px solid #d8c7ad;
+  padding-right: 1rem;
+}
+.date strong {
+  display: block;
+  font:
+    normal 3rem Georgia,
+    serif;
+}
+.details p {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+}
+.details .label {
+  margin: 0 0 0.45rem;
+}
+.details strong {
+  margin-right: 0.45rem;
+}
+.actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+article .actions {
+  align-self: start;
+}
+.secondary {
+  background: transparent;
+  color: #352820;
+  border-color: #9e8063;
+}
+.secondary:hover {
+  background: #ebdfcf;
+}
+.danger {
+  background: #882f24;
+}
+.danger:hover {
+  background: #59231e;
+}
+.event-form,
+.help {
+  max-width: 38rem;
+  margin: auto;
+}
+.help h3 {
+  margin-top: 1.8rem;
+  border-top: 1px solid #d8c7ad;
+  padding-top: 1.4rem;
+}
+.help p {
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  article {
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+  }
+  article .actions {
+    grid-column: 2;
+  }
+  .registration {
+    grid-template-columns: 39% 55%;
+  }
+}
 @media (max-width: 720px) {
+  .bar {
+    height: 7rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0 0.75rem;
+  }
+  nav {
+    gap: 1rem;
+  }
+  nav button {
+    font-size: 0.88rem;
+  }
+  main {
+    padding: 9rem 1.25rem 3rem;
+  }
   h1 {
-    font-size: 2rem;
+    font-size: 1.9rem;
+  }
+  h2,
+  .intro h2 {
+    font-size: 2.1rem;
+  }
+  h3 {
+    font-size: 1.45rem;
+  }
+  .registration {
+    display: block;
+    max-width: 29rem;
+    margin: auto;
+  }
+  .account {
+    padding: 0;
+  }
+  .print {
+    display: none;
+  }
+  .intro {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 0 2rem;
+  }
+  article {
+    grid-template-columns: 4.4rem 1fr;
+    gap: 0.85rem;
+    padding: 1.5rem 0;
+  }
+  .date {
+    padding-right: 0.5rem;
+    font-size: 0.72rem;
+  }
+  .date strong {
+    font-size: 2.3rem;
+  }
+  article .actions {
+    grid-column: 1 / -1;
+  }
+  .details .label {
+    letter-spacing: 1px;
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    gap: 0.7rem;
+  }
+  nav button {
+    font-size: 0.8rem;
   }
 }

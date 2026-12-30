@@ -1,15 +1,64 @@
 * {
   box-sizing: border-box;
 }
-
+html {
+  scroll-padding-top: 8rem;
+}
 body {
   margin: 0;
   background: #faf7f0;
   color: #352820;
   font-family: Arial, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
-
-h1, h2 {
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
   font-family: Georgia, serif;
   font-weight: normal;
+  line-height: 1.15;
+}
+h1 {
+  font-size: 2.15rem;
+  letter-spacing: -1px;
+}
+h2 {
+  font-size: 2.6rem;
+  margin-bottom: 1.5rem;
+}
+h3 {
+  font-size: 1.75rem;
+}
+h4 {
+  font-size: 1.6rem;
+}
+em {
+  color: #885336;
+}
+button,
+input,
+textarea {
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  color: #352820;
+}
+button {
+  padding: 0.82rem 1.35rem;
+  border: 1px solid #352820;
+  border-radius: 4px;
+  background: #352820;
+  color: #fffaf1;
+  cursor: pointer;
+}
+button:hover {
+  background: #71492f;
+}
+button:focus-visible,
+input:focus,
+textarea:focus {
+  outline: 2px solid #945c2e;
+  outline-offset: 3px;
 }
