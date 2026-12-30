@@ -57,7 +57,7 @@ function Register() {
     setRegisteredUsers([...registeredUsers, newUser]);
 
     // Confirm that the account has been created.
-    setSuccess("Your account has been created successfully");
+    setSuccess("Account created. Choose Log in above to open your agenda.");
 
     // Clear the form after successful registration.
     setName("");
@@ -67,50 +67,59 @@ function Register() {
   }
   return (
     <section className="registration">
-      <h2>Create your account</h2>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="name">Full name</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          required
-        />
-        <label htmlFor="email">Email address</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-        <label htmlFor="username">Username</label>
-        <input
-          type="text"
-          id="username"
-          name="username"
-          value={username}
-          onChange={(event) => setUsername(event.target.value)}
-          required
-        />
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-        />
+      <div className="print" aria-hidden="true"></div>
+      <div className="account">
+        <p className="label">Personal event planner</p>
+        <h2>Create your account</h2>
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="name">Full name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            required
+          />
+          <label htmlFor="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
+          <label htmlFor="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
+            required
+          />
+          <label htmlFor="password">Password</label>
+          <input
+            autoComplete="off"
+            type="password"
+            id="password"
+            name="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            required
+          />
 
-        {error && <p>{error}</p>}
-        {success && <p>{success}</p>}
+          {error && <p role="alert">{error}</p>}
+          {success && <p role="status">{success}</p>}
 
-        <button type="submit">Create account</button>
-      </form>
+          <button type="submit">Create account</button>
+        </form>
+        <p className="note">
+          Practice account only. Use a made-up password. Refreshing clears all
+          accounts and events.
+        </p>
+      </div>
     </section>
   );
 }
