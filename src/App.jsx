@@ -3,6 +3,7 @@ import "./App.css";
 import { useState, useContext } from "react";
 import { UserContext } from "./UserContext";
 import Login from "./pages/Login.jsx";
+import Dashboard from "./pages/Dashboard.jsx";
 
 function App() {
   // Access the currently logged-in user.
@@ -14,7 +15,7 @@ function App() {
     return (
       <main>
         <h1>The Daily Edit</h1>
-        <h2>Welcome, {user.name}!</h2>
+        <Dashboard />
       </main>
     );
   }
