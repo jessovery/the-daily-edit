@@ -1,0 +1,157 @@
+References
+
+- HyperionDev (2025), Capstone Project PDF.
+- GitHub, Git Cheat Sheet.
+- Earlier HyperionDev exercises on React Hooks, form validation and the Context API.
+
+
+Further Reading
+-------------------------------
+
+1. React | Thinking in React
+    Splitting the planner into pages such as Register, Login and Dashboard.
+    https://react.dev/learn/thinking-in-react
+
+2. React | Describing the UI
+    How App.jsx brings the header, navigation and page components together.
+    https://react.dev/learn/describing-the-ui
+
+3. React | Writing Markup with JSX
+    Using curly braces to display the user’s name in Dashboard.jsx.
+    https://react.dev/learn/writing-markup-with-jsx
+
+4. React | Conditional Rendering
+    Showing different menu buttons in App.jsx depending on whether someone is logged in.
+    https://react.dev/learn/conditional-rendering
+
+5. React | Passing Props to a Component
+    How App.jsx passes the selected event and the onClose function to AddEvent.jsx.
+    https://react.dev/learn/passing-props-to-a-component
+
+6. React | State: A Component’s Memory
+    Using useState to remember what someone types into the registration form.
+    https://react.dev/learn/state-a-components-memory
+
+7. React | Sharing State Between Components
+    How App.jsx keeps track of the event selected on the dashboard for editing.
+    https://react.dev/learn/sharing-state-between-components
+
+8. React | Passing Data Deeply with Context
+    How UserProvider and EventProvider make account and event information available across the app.
+    https://react.dev/learn/passing-data-deeply-with-context
+
+9. React | useContext
+    How Dashboard.jsx reads the logged-in user and the shared list of events.
+    https://react.dev/reference/react/useContext
+
+10. React | Preserving and Resetting State
+    Why the key on AddEvent in App.jsx gives the form a fresh start when switching from editing to adding.
+    https://react.dev/learn/preserving-and-resetting-state
+
+Registration, login and form validation
+---------------------------------------
+
+11. React | <input>
+    Connecting the username and password fields to React state using value and onChange.
+    https://react.dev/reference/react-dom/components/input
+
+12. React | Responding to Events
+    Running handleSubmit when someone submits the login form.
+    https://react.dev/learn/responding-to-events
+
+13. MDN | Event.preventDefault()
+    Keeping the page from reloading when a form is submitted.
+    https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault
+
+14. MDN | Client-side form validation
+    Checking required fields and email addresses in Register.jsx.
+    https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation
+
+15. MDN | String.prototype.trim()
+    Rejecting a name made up entirely of spaces.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim
+
+16. MDN | return
+    Stopping the login check once the correct account has been found.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/return
+
+17. W3C | Labeling Controls
+    Connecting each form label to its input using htmlFor and id in JSX.
+    https://www.w3.org/WAI/tutorials/forms/labels/
+
+18. React | Updating Arrays in State
+    Changing the events list without overwriting the original array.
+    https://react.dev/learn/updating-arrays-in-state
+
+19. MDN | Spread syntax (...)
+    Keeping existing events when adding a new one with [...events, newEvent].
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+
+20. MDN | Array.prototype.filter()
+    Selecting the logged-in user’s events and removing a deleted event in Dashboard.jsx.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter
+
+21. MDN | Array.prototype.sort()
+    Putting the nearest upcoming appointment first and the most recent past appointment first.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort
+
+22. React | Rendering Lists
+    Using map() to display one agenda entry per event, with its ID as the key.
+    https://react.dev/learn/rendering-lists
+
+23. MDN | Array.prototype.map()
+    Replacing just the edited event in AddEvent.jsx while keeping the other entries.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map
+
+24. MDN | Conditional (ternary) operator
+    Choosing which list to display with showPast ? past : upcoming.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+
+25. MDN | Date
+    Combining the date and time fields so the dashboard can compare an event with the current time.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date
+
+26. MDN | Date.prototype.toLocaleDateString()
+    Displaying the weekday, month and year using British date formatting.
+    https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toLocaleDateString
+
+27. MDN | Window.setInterval()
+    Updating the time once a minute while the dashboard is open.
+    https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval
+
+28. React | Synchronizing with Effects
+    Starting the timer when the dashboard opens and stopping it when the user leaves.
+    https://react.dev/learn/synchronizing-with-effects
+
+29. React | useEffect
+    Understanding the empty dependency array and the cleanup function in Dashboard.jsx.
+    https://react.dev/reference/react/useEffect
+
+
+30. MDN | Responsive web design
+    How the registration form and agenda fit both desktop and mobile screens.
+    https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
+
+31. MDN | @media
+    Changing the layout of the header and event list at smaller screen widths in App.css.
+    https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media
+
+32. MDN | position
+    Keeping the navigation visible while scrolling through the agenda or Help page.
+    https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position
+
+33. Vite | Getting Started
+    Starting the development server and opening the app using the local Vite address.
+    https://vite.dev/guide/
+
+34. Pro Git | Recording Changes to the Repository
+    Checking, staging and committing changes as each feature is completed.
+    https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository
+
+35. Markdown Guide | Basic Syntax
+    Formatting the headings, numbered steps and terminal commands in README.md.
+    https://www.markdownguide.org/basic-syntax/
+
+36. Testing Library | React Testing Library introduction
+    An optional next step for writing automated tests for the registration and login forms.
+    https://testing-library.com/docs/react-testing-library/intro/
